@@ -7,34 +7,107 @@
   <title>しずくの個人スペース · shizuku-1212</title>
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Yusei+Magic&amp;display=swap">
   <link rel="stylesheet" href="assets/css/profile.css">
 </head>
 <body id="home">
-  <header>
-    <a class="brand" href="#home"><i class="fas fa-tint"></i> shizuku</a>
-    <nav><a href="#aboutme">关于我</a><a href="#contact">联系我</a></nav>
-  </header>
+  <div class="sky" aria-hidden="true"><img class="active opening" src="images/opening.png" alt=""></div>
+  <button id="clear-view" title="隐藏界面 (H)" aria-label="隐藏界面" aria-pressed="false">
+    <i class="far fa-eye" aria-hidden="true"></i>
+  </button>
+  <details class="music">
+    <summary aria-label="背景音乐" title="背景音乐"><i class="fas fa-music" aria-hidden="true"></i></summary>
+    <div class="music-panel">
+      <div class="record">
+        <img id="artwork" hidden alt="">
+        <div><div class="mode-label" aria-live="polite">列表循环</div>
+          <div id="song-name" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <span id="elapsed">0:00</span>
+        <input type="range" id="seek" aria-label="播放进度" min="0" max="1000" value="0" disabled>
+        <span id="duration">--:--</span>
+      </div>
+      <audio preload="none"></audio>
+      <div class="transport">
+        <button id="mode" aria-label="切换播放模式"><i class="fas fa-sync-alt"></i></button>
+        <button id="previous-song" aria-label="上一首"><span class="skip-icon" aria-hidden="true"></span></button>
+        <button id="music-toggle" aria-label="播放"><span class="play-icon" aria-hidden="true"></span></button>
+        <button id="next-song" aria-label="下一首"><span class="skip-icon" aria-hidden="true"></span></button>
+        <button id="playlist" aria-label="播放列表" aria-expanded="false" aria-controls="track"><i class="fas fa-list-ul"></i></button>
+      </div>
+      <label class="volume"><i class="fas fa-volume-down"></i>
+        <input type="range" min="0" max="100" value="30" aria-label="音乐音量">
+      </label>
+      <div id="track" hidden role="group" aria-label="播放列表">
+        <button data-src="assets/music/01.mp3" data-cover="images/covers/ba82278fa806.png">松本文紀 - この櫻ノ詩の下</button>
+        <button data-src="assets/music/02.mp3" data-cover="images/covers/305ba091c9f6.jpg">Rita,麻枝准 - Song for friends</button>
+        <button data-src="assets/music/03.mp3" data-cover="images/covers/d63ac9b09c1a.png">忍 - さくら、もゆ。 -orgel Arrange-</button>
+        <button data-src="assets/music/04.mp3" data-cover="images/covers/d63ac9b09c1a.png">忍 - さくら、もゆ。 -title arrange-</button>
+        <button data-src="assets/music/05.mp3" data-cover="images/covers/aabbf23abe2b.png">忍 - 星の夢 (orgel)</button>
+        <button data-src="assets/music/06.mp3" data-cover="images/covers/d63ac9b09c1a.png">忍 - 輪廻 -Arrange-</button>
+        <button data-src="assets/music/07.mp3" data-cover="images/covers/5c8b165f5e5a.png">松本文紀 - 夜の向日葵</button>
+        <button data-src="assets/music/08.mp3" data-cover="images/covers/5c8b165f5e5a.png">松本文紀 - 空気力学少女と少年の詩 -Piano Ver.-</button>
+        <button data-src="assets/music/09.mp3" data-cover="images/covers/2cb58d11c575.jpg">麻枝准 - my most precious treasure</button>
+        <button data-src="assets/music/10.mp3" data-cover="images/covers/d5874b1fdaf3.jpg">麻枝准 - だんご大家族 (Off Vocal Ver.)</button>
+        <button data-src="assets/music/11.mp3" data-cover="images/covers/17f045410e50.jpg">麻枝准 - 夏影</button>
+        <button data-src="assets/music/12.mp3" data-cover="images/covers/810416127667.jpg">麻枝准 - 時を刻む唄 (Off Vocal Ver.)</button>
+        <button data-src="assets/music/13.mp3" data-cover="images/covers/210016e4a8b2.jpg">麻枝准 - 渚～坂の下の別れ</button>
+        <button data-src="assets/music/14.mp3" data-cover="images/covers/fcc2a781d3ea.png">麻枝准,鹿野草平 - 一番の宝物</button>
+      </div>
+      <div role="status"></div>
+    </div>
+  </details>
   <main>
+    <div class="cover">
     <section id="aboutme">
       <div>
-        <small>HELLO, I'M</small>
-        <h1 lang="ja">しずく<span>。</span></h1>
-        <p>@shizuku-1212</p>
-        <p>你好，欢迎来到我的个人空间！<br>我是北京大学的一名大一学生。</p>
-        <a class="button" href="https://github.com/shizuku-1212"><i class="fab fa-github"></i> 访问 GitHub ↗</a>
+        <small lang="ja">初めまして</small>
+        <h1 lang="ja">しずく<span>です</span></h1>
       </div>
-      <figure><img src="images/me.jpg" alt="しずく的樱花主题头像" width="306" height="394"></figure>
     </section>
-    <section id="contact">
-      <h2>联系我 <small>FIND ME</small></h2>
+      <div class="options">
+        <button data-route="gallery">刚才在看什么</button>
+        <button data-route="contact">下次怎么找你</button>
+      </div>
+    <section class="conversation" aria-label="与しずく对话">
+      <div class="speaker"><img src="images/me.jpg" alt=""><span lang="ja">しずく</span></div>
+      <button id="talk" aria-label="显示完整台词">
+        <span id="line">……你好。那边晒得到太阳。要坐的话，坐我旁边就好。</span>
+        <span class="cue" aria-hidden="true">◆</span>
+      </button>
+      <button id="return" hidden>‹ 返回选项</button>
+    </section>
+    <section hidden class="gallery" aria-label="插画放映">
+      <div class="controls">
+        <button aria-pressed="true" data-set="people">人物</button>
+        <button aria-pressed="false" data-set="places">风景</button>
+        <button id="play" aria-label="暂停轮播"><span class="play-icon" aria-hidden="true"></span></button>
+        <button id="expand"><i class="fas fa-expand"></i> 看全图</button>
+      </div>
+      <div class="strip"></div>
+    </section>
+    <dialog aria-label="插画欣赏">
+      <img alt="">
+      <button id="close" aria-label="关闭">×</button>
+      <button id="prev" aria-label="上一张">‹</button>
+      <button id="next" aria-label="下一张">›</button>
+    </dialog>
+    <section id="contact" hidden>
+      <h2><img src="images/me.jpg" alt=""> 联系我 <small>FIND ME</small></h2>
       <div class="links">
         <a href="https://github.com/shizuku-1212"><i class="fab fa-github"></i>GitHub <span>shizuku-1212</span></a>
         <a href="https://space.bilibili.com/660867668"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373z"/></svg>Bilibili <span>660867668</span></a>
         <div><i class="fab fa-qq"></i>QQ <span>276749619</span></div>
-        <a href="mailto:2387576595@qq.com"><i class="far fa-envelope"></i>Email <span>2387576595@qq.com</span></a>
+        <div><i class="far fa-envelope"></i>Email <span>2387576595@qq.com</span></div>
       </div>
     </section>
+    </div>
   </main>
   <footer>© shizuku-1212 <a href="https://html5up.net">Based on HTML5 UP</a></footer>
+  <script src="assets/js/scenes.js"></script>
+  <script src="assets/js/music.js"></script>
 </body>
 </html>
