@@ -1,0 +1,97 @@
+* { box-sizing: border-box }
+body {
+  --rose: #a03f67;
+  margin: auto;
+  width: min(100% - 40px, 1024px);
+  min-height: 100vh;
+  color: #39283f;
+  font: 16px/1.7 system-ui, "Microsoft YaHei", sans-serif;
+  background: radial-gradient(ellipse at 80% 22%, #fbdce9, transparent 48%),
+              radial-gradient(ellipse at bottom left, #eee8ff, transparent 58%), #fffaf7;
+}
+a { color: inherit; text-decoration: none }
+a:hover { color: var(--rose) }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 5px }
+header, footer, #aboutme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header, footer { padding: 24px 0; font-size: 14px }
+.brand { font: bold italic 26px Georgia, serif }
+.brand i, small { color: var(--rose) }
+.brand i { font-size: 20px }
+nav { display: flex; gap: clamp(15px, 4vw, 40px) }
+#aboutme {
+  padding: 48px 9%;
+  border-block: 1px solid #51263c24;
+}
+small { font: 700 12px system-ui; letter-spacing: .23em }
+h1 {
+  font: bold clamp(56px, 8vw, 92px)/1.2 "Yu Mincho", "Songti SC", serif;
+  margin: 12px 0 0;
+}
+h1 span { color: #cf7096 }
+h1 + p { margin-top: 4px; color: #81536c; letter-spacing: .08em }
+p { line-height: 1.9 }
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #422d49;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+.button:hover { background: var(--rose); color: white }
+figure {
+  position: relative;
+  margin: 0;
+  width: min(42%, 322px);
+  transform: rotate(4deg);
+  border: 8px solid white;
+  border-radius: 48% 48% 24px 24px;
+  box-shadow: 0 20px 45px #71365726;
+}
+img { display: block; width: 100%; height: auto; border-radius: inherit }
+figure::before, figure::after {
+  content: "✦";
+  position: absolute;
+  color: #bf537f;
+  font-size: 54px;
+  top: 4%;
+  left: -6%;
+}
+figure::after { inset: auto -6% 5% auto; color: white; text-shadow: 0 2px 12px #a03f6770 }
+h2 { font-size: 22px; margin: 32px 0 18px }
+h2 small { margin-left: 10px }
+.links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px }
+.links > * {
+  background: #ffffffbf;
+  border: 1px solid #51263c18;
+  padding: 20px;
+  border-radius: 16px;
+  font-weight: 600;
+}
+.links a:hover { border-color: #cf7096; background: white }
+.links a::before { content: "↗"; float: right; color: var(--rose) }
+.links i, svg { color: var(--rose); font-size: 20px; margin-right: 10px }
+svg { width: 1em; height: 1em; fill: currentColor; vertical-align: -.12em }
+.links span, footer { font: 14px/1.6 system-ui; color: #69586c }
+.links span { display: block; margin-top: 6px; overflow-wrap: anywhere }
+@media (max-width: 900px) {
+  .links { grid-template-columns: repeat(2, 1fr) }
+  #aboutme { padding-inline: 4% }
+}
+@media (max-width: 650px) {
+  #aboutme { flex-direction: column-reverse; gap: 28px; text-align: center; padding: 32px 0 }
+  figure { width: min(55%, 190px) }
+  .links { gap: 8px }
+  .links > * { padding: 12px }
+  .links span, footer { font-size: 12px }
+}
+@media (max-width: 390px) {
+  .links { grid-template-columns: 1fr }
+}
